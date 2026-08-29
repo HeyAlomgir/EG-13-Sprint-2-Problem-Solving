@@ -113,4 +113,25 @@ function flattenArray(arr) {
 
     return result;
 }
-console.log(flattenArray([1, [2, [3, 4], 5]]));
+// console.log(flattenArray([1, [2, [3, 4], 5]]));
+
+
+
+
+// Problem 8: Group Anagrams
+function groupAnagrams(strs) {
+    const groups = new Map();
+
+    for (let str of strs) {
+        const key = str.split("").sort().join("");
+
+        if (!groups.has(key)) {
+            groups.set(key, []);
+        }
+
+        groups.get(key).push(str);
+    }
+
+    return Array.from(groups.values());
+}
+// console.log(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))
