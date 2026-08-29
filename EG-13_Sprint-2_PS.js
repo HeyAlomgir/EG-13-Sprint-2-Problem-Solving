@@ -35,6 +35,21 @@ function isPalindrome(str) {
     return str === str.split("").reverse().join("");
 }
 
-console.log(isPalindrome("racecar"))
+// console.log(isPalindrome("racecar"))
 
+
+
+
+// Problem 4: Sum Array Elements
+
+function sumArray(nums) {
+    let sum = 0;
+
+    for (let num of nums) {
+        sum += num;
+    }
+
+    return sum;
+}
+console.log(sumArray([10,20,30,40]));
 
