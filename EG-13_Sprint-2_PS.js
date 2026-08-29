@@ -96,3 +96,21 @@ function twoSum(nums, target) {
 // console.log(twoSum([2,7,11,15],9))
 
 
+
+
+// Problem 7: Flatten a Nested Array
+
+function flattenArray(arr) {
+    const result = [];
+
+    for (let item of arr) {
+        if (Array.isArray(item)) {
+            result.push(...flattenArray(item));
+        } else {
+            result.push(item);
+        }
+    }
+
+    return result;
+}
+console.log(flattenArray([1, [2, [3, 4], 5]]));
