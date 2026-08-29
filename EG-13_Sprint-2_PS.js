@@ -163,3 +163,28 @@ function lengthOfLongestSubstring(s) {
     return maxLength;
 }
 // console.log(lengthOfLongestSubstring("abcabcbb"));
+
+
+
+// Problem 10: Deep Clone an Object
+
+function deepClone(obj) {
+    if (obj === null || typeof obj !== "object") {
+        return obj;
+    }
+
+    if (Array.isArray(obj)) {
+        return obj.map(item => deepClone(item));
+    }
+
+    const clonedObj = {};
+
+    for (let key in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, key)) {
+            clonedObj[key] = deepClone(obj[key]);
+        }
+    }
+
+    return clonedObj;
+}
+// console.log(deepClone( { a: 1, b: { c: 2 } }));
